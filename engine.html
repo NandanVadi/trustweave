@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Engine — TrustWeave</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">TrustWeave</a>
+            <div class="nav-links">
+                <a href="engine.html" class="active">Engine</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Engine Header -->
+    <section class="engine-header">
+        <div class="container">
+            <div class="engine-intro reveal">
+                <span class="section-label">Trust Evaluation</span>
+                <h1 class="page-title">Trust Engine</h1>
+                <p class="page-subtitle">
+                    Enter activity signals below to receive an explainable risk assessment. 
+                    All calculations are transparent and deterministic.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evaluation Interface -->
+    <section class="engine-section">
+        <div class="container">
+            <div class="engine-container">
+                <form id="riskForm" class="evaluation-form reveal">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="timestamp" class="form-label">Activity Timestamp</label>
+                            <input type="datetime-local" id="timestamp" name="timestamp" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ipAddress" class="form-label">IP Address</label>
+                            <input type="text" id="ipAddress" name="ipAddress" 
+                                   placeholder="192.168.1.1" class="form-input" required
+                                   pattern="^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$">
+                        </div>
+                        <div class="form-group">
+                            <label for="deviceFingerprint" class="form-label">Device Fingerprint</label>
+                            <input type="text" id="deviceFingerprint" name="deviceFingerprint" 
+                                   placeholder="ABC123XYZ" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userAgent" class="form-label">User Agent</label>
+                            <select id="userAgent" name="userAgent" class="form-select" required>
+                                <option value="">Select browser...</option>
+                                <option value="chrome">Chrome</option>
+                                <option value="firefox">Firefox</option>
+                                <option value="safari">Safari</option>
+                                <option value="edge">Edge</option>
+                                <option value="unknown">Unknown/Unusual</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="activityType" class="form-label">Activity Type</label>
+                            <select id="activityType" name="activityType" class="form-select" required>
+                                <option value="">Select activity...</option>
+                                <option value="login">Login</option>
+                                <option value="transaction">Transaction</option>
+                                <option value="data_access">Data Access</option>
+                                <option value="account_modification">Account Modification</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="previousIPs" class="form-label">Previous IP Addresses</label>
+                            <input type="text" id="previousIPs" name="previousIPs" 
+                                   placeholder="192.168.1.1, 10.0.0.1" class="form-input">
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Assess Risk</button>
+                </form>
+
+                <div id="riskResult" class="risk-result hidden reveal">
+                    <div class="result-header">
+                        <h3 class="result-title">Risk Assessment</h3>
+                        <div id="riskBadge" class="risk-badge"></div>
+                    </div>
+
+                    <div class="score-display">
+                        <div class="score-value-container">
+                            <span id="riskScore" class="score-value">0</span>
+                            <span class="score-label">Risk Score</span>
+                        </div>
+                        <div id="scoreBar" class="score-bar">
+                            <div id="scoreBarFill" class="score-bar-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="explanation-box">
+                        <h4 class="explanation-title">Explanation</h4>
+                        <p id="explanation" class="explanation-text"></p>
+                    </div>
+
+                    <div class="factors-box">
+                        <h4 class="factors-title">Risk Factors</h4>
+                        <div id="riskFactors" class="factors-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">TrustWeave</div>
+                    <p class="footer-tagline">Explainable Trust & Risk Intelligence</p>
+                </div>
+                <div class="footer-links">
+                    <a href="engine.html">Engine</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <p class="footer-copyright">&copy; 2026 TrustWeave. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="riskEngine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
