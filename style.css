@@ -835,4 +835,19 @@ body {
         opacity: 1;
         transform: scale(1);
     }
+}/* Feature Image Styling */
+.feature-image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-medium);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    display: block;
+}
+
+.feature-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 40px rgba(112, 0, 255, 0.2);
+    border-color: var(--color-accent);
 }
